@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="EduBridge is a student-built guide to global scholarships, STEM fields, learning resources and study destinations.">
+<title>EduBridge | Global Learning & STEM Opportunities</title>
+<style>
+:root{--ink:#17233d;--muted:#68748b;--purple:#6654d9;--purple2:#5140bd;--bg:#fff;--soft:#f6f5ff;--line:#e8e9f1;--card:#fff;--green:#eaf7ef;--shadow:0 12px 35px #29234a0d}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
+header{position:sticky;top:0;z-index:20;background:#ffffffed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-weight:850;font-size:22px;letter-spacing:-1px;color:var(--ink);display:flex;align-items:center;gap:9px}
+.brand-mark{display:grid;place-items:center;background:var(--purple);color:white;width:34px;height:34px;border-radius:11px}
+.navlinks{display:flex;align-items:center;gap:23px;font-size:13px;font-weight:650;color:#59647a}
+.navlinks a:hover{color:var(--purple)}
+.nav-actions{display:flex;gap:9px;align-items:center}
+.btn{border:0;border-radius:9px;padding:11px 16px;background:var(--purple);color:white;font-weight:700;font-size:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{background:var(--purple2)}
+.btn.outline{background:white;color:var(--purple);border:1px solid #dcd8fa}
+.iconbtn{border:1px solid var(--line);background:white;border-radius:9px;padding:9px 11px;color:var(--ink)}
+.menu{display:none}
+.hero{background:radial-gradient(circle at 83% 25%,#e7e3ff 0,transparent 27%),linear-gradient(115deg,#fbfaff,#f2f0ff);padding:76px 0 68px}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}
+.eyebrow{font-size:10px;letter-spacing:2px;font-weight:850;color:var(--purple);margin-bottom:14px}
+.hero h1{font-size:clamp(39px,5.5vw,64px);letter-spacing:-3px;line-height:1.08;max-width:690px}
+.hero h1 span{color:var(--purple)}
+.hero p.lead{max-width:620px;color:var(--muted);margin:20px 0 25px;font-size:16px}
+.hero-buttons{display:flex;gap:11px;flex-wrap:wrap}
+.hero-note{font-size:11px;color:#858da0;margin-top:22px}
+.hero-art{min-height:300px;display:grid;place-items:center;position:relative}
+.orb{width:270px;height:270px;border-radius:50%;background:linear-gradient(140deg,#dcd7ff,#f5e8ff);position:absolute}
+.arttile{position:relative;background:white;border:1px solid #eeebff;border-radius:17px;padding:22px;width:245px;box-shadow:0 22px 55px #5547a51c;transform:rotate(-4deg)}
+.arttile .big{font-size:48px}
+.arttile h3{font-size:18px;margin:8px 0 4px}
+.arttile p{font-size:11px;color:var(--muted)}
+.float{position:absolute;background:white;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:12px;padding:11px 14px;font-size:11px;font-weight:750}
+.f1{top:30px;right:0}
+.f2{bottom:26px;left:0}
+.quick{border-bottom:1px solid var(--line)}
+.quickgrid{display:grid;grid-template-columns:repeat(4,1fr);padding:19px 0}
+.quickitem{text-align:center;border-right:1px solid var(--line)}
+.quickitem:last-child{border:0}
+.quickitem b{display:block;font-size:15px}
+.quickitem span{font-size:11px;color:var(--muted)}
+section.content{padding:76px 0}
+.sectiontop{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:27px}
+.sectiontop h2,.centerhead h2{font-size:clamp(28px,3.6vw,40px);letter-spacing:-1.6px;line-height:1.15}
+.sectiontop h2 span,.centerhead h2 span{color:var(--purple)}
+.sectiontop p{max-width:440px;color:var(--muted);font-size:13px}
+.centerhead{text-align:center;max-width:720px;margin:0 auto 30px}
+.centerhead p{color:var(--muted);font-size:13px;margin-top:10px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tab{border:1px solid var(--line);background:white;color:#59647a;border-radius:999px;padding:8px 14px;font-size:12px;font-weight:700}
+.tab.active{background:var(--purple);border-color:var(--purple);color:white}
+.filters{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;padding:15px;background:#f8f8fc;border:1px solid var(--line);border-radius:13px;margin-bottom:20px}
+.field{width:100%;border:1px solid #dedfea;background:white;border-radius:8px;padding:11px 12px;color:var(--ink);font-size:12px;outline:none}
+.field:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6654d91a}
+.resultline{display:flex;justify-content:space-between;align-items:center;margin:12px 2px 15px;color:var(--muted);font-size:11px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{border:1px solid var(--line);background:var(--card);border-radius:13px;padding:19px;box-shadow:0 3px 12px #24204a05;display:flex;flex-direction:column;min-height:230px;transition:.2s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.cardhead{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.flagicon{width:38px;height:38px;border-radius:11px;background:var(--soft);display:grid;place-items:center;font-size:20px;flex-shrink:0}
+.save{border:1px solid var(--line);background:white;border-radius:8px;padding:6px 9px;font-size:15px;color:#8a91a3}
+.save.saved{color:#e09a32;background:#fff8e8;border-color:#f2dfb2}
+.badge{display:inline-block;background:#f0edff;color:#5d4bc8;padding:4px 8px;border-radius:5px;font-size:9px;font-weight:850;letter-spacing:.5px;margin:13px 0 8px;align-self:flex-start}
+.card h3{font-size:16px;line-height:1.3;margin-bottom:6px}
+.card p{font-size:11px;color:var(--muted);line-height:1.6}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}
+.pill{font-size:10px;color:#59647a;background:#f5f6fa;border-radius:5px;padding:5px 7px}
+.cardfoot{margin-top:auto;padding-top:13px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.cardfoot a{font-size:11px;color:var(--purple);font-weight:800}
+.cardfoot small{font-size:10px;color:#8b92a2}
+.empty{grid-column:1/-1;text-align:center;padding:35px;color:var(--muted);background:#fafaff;border:1px dashed #dcd9f4;border-radius:12px}
+.notice{margin-top:18px;border-left:3px solid #e3a44b;background:#fff9ee;padding:13px 15px;border-radius:0 8px 8px 0;color:#725b35;font-size:11px}
+.notice strong{color:#58421e}
+.alt{background:#f8f8fc}
+.stemgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stemcard{border:1px solid var(--line);border-radius:12px;background:white;padding:18px;min-height:160px;transition:.2s}
+.stemcard:hover{border-color:#c9c2fa;transform:translateY(-3px)}
+.stememoji{font-size:25px;margin-bottom:11px}
+.stemcard h3{font-size:14px;margin-bottom:6px}
+.stemcard p{font-size:11px;color:var(--muted)}
+.stemcard button{margin-top:12px;background:none;color:var(--purple);padding:0;font-size:11px;font-weight:800}
+.detailbox{display:none;margin-top:18px;padding:20px;border:1px solid #dcd8fa;border-radius:12px;background:#fbfaff}
+.detailbox.show{display:block}
+.detailbox h3{margin-bottom:8px}
+.detailbox p,.detailbox li{font-size:12px;color:var(--muted)}
+.detailbox ul{padding-left:18px;margin-top:8px}
+.destgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.dest{padding:18px;border:1px solid var(--line);border-radius:12px;background:white}
+.dest b{display:block;font-size:13px;margin:8px 0 4px}
+.dest p{font-size:11px;color:var(--muted)}
+.dest a{font-size:11px;color:var(--purple);font-weight:800;display:inline-block;margin-top:10px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.step{background:#29264e;color:white;border-radius:12px;padding:20px}
+.step strong{color:#b9adff;font-size:11px}
+.step h3{font-size:14px;margin:9px 0}
+.step p{font-size:11px;color:#d0cde2}
+.cta{background:linear-gradient(120deg,#29264e,#494078);color:white;border-radius:17px;padding:38px;text-align:center}
+.cta h2{font-size:30px}
+.cta p{color:#d2cfe5;font-size:12px;margin:10px auto 18px;max-width:600px}
+footer{background:#171f35;color:white;padding:28px 0}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:15px}
+.foot p,.foot small{font-size:11px;color:#b8bfd0}
+.foot a{color:#d4ceff}
+.hidden{display:none!important}
+body.darkmode{--ink:#f0efff;--muted:#c0bfd2;--bg:#17172a;--card:#24243c;--soft:#302c50;--line:#3a3854}
+body.darkmode header{background:#1d1d33ed}
+body.darkmode .navlinks{color:#d0cde2}
+body.darkmode .iconbtn,body.darkmode .tab,body.darkmode .save,body.darkmode .field,body.darkmode .dest,body.darkmode .stemcard{background:#24243c;color:#eee;border-color:#3a3854}
+body.darkmode .filters,body.darkmode .alt{background:#1e1e34}
+body.darkmode .hero{background:linear-gradient(115deg,#22203d,#292544)}
+body.darkmode .hero p.lead{color:#c0bfd2}
+body.darkmode .quickitem span{color:#c0bfd2}
+body.darkmode .pill{background:#34334d;color:#ddd}
+body.darkmode .arttile,body.darkmode .float{background:#292942;color:#fff;border-color:#444}
+body.darkmode .notice{background:#3a3022;color:#f4d9a8}
+@media(max-width:850px){
+.navlinks{display:none;position:absolute;top:73px;left:0;right:0;background:white;padding:18px 25px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+.navlinks.open{display:flex}
+.menu{display:inline-flex}
+.hero-grid{grid-template-columns:1fr}
+.hero-art{min-height:245px}
+.cards{grid-template-columns:repeat(2,1fr)}
+.stemgrid{grid-template-columns:repeat(2,1fr)}
+.destgrid,.steps{grid-template-columns:repeat(2,1fr)}
+.filters{grid-template-columns:1fr 1fr}
+.sectiontop{align-items:start;flex-direction:column}
+}
+@media(max-width:540px){
+.wrap{width:calc(100% - 30px)}
+.hero{padding:55px 0 35px}
+.hero h1{letter-spacing:-2px}
+.hero-art{transform:scale(.85);margin:-10px 0}
+.quickgrid{grid-template-columns:repeat(2,1fr);gap:15px}
+.quickitem:nth-child(2){border:0}
+.cards,.stemgrid,.destgrid,.steps{grid-template-columns:1fr}
+.filters{grid-template-columns:1fr}
+.sectiontop h2{font-size:30px}
+.cta{padding:28px 18px}
+.foot{flex-direction:column;text-align:center}
+}
+.career-detail{display:none;margin-top:14px;padding:13px;background:#f8f7ff;border-radius:9px}
+.career-detail.show{display:block}
+.career-detail p{font-size:11px;color:var(--muted)}
+body.darkmode .career-detail{background:#302e4a}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap nav">
+<a class="brand" href="#home"><span class="brand-mark">E</span> EduBridge</a>
+<nav class="navlinks" id="navlinks">
+<a href="#home">Home</a>
+<a href="#scholarships">Scholarships</a>
+<a href="#stem">STEM Fields</a>
+<a href="#careers">Careers</a>
+<a href="#destinations">Study Destinations</a>
+</nav>
+<div class="nav-actions">
+<button class="iconbtn" id="theme" aria-label="Toggle dark mode">🌙</button>
+<button class="iconbtn menu" id="menu" aria-label="Open navigation">☰</button>
+<a class="btn" href="#scholarships">Explore now →</a>
+</div>
+</div>
+</header>
+
+<main id="home">
+<section class="hero">
+<div class="wrap hero-grid">
+<div>
+<div class="eyebrow">YOUR FUTURE STARTS HERE</div>
+<h1>Discover opportunities. <span>Build your future.</span></h1>
+<p class="lead">Explore scholarships around the world, discover STEM subjects, compare study destinations and find career paths that match your interests.</p>
+<div class="hero-buttons">
+<a class="btn" href="#scholarships">Find Scholarships →</a>
+<a class="btn outline" href="#careers">Explore Careers</a>
+</div>
+<p class="hero-note">A student-friendly starting point for global education and career research.</p>
+</div>
+<div class="hero-art">
+<div class="orb"></div>
+<div class="arttile">
+<div class="big">🎓</div>
+<h3>Your next chapter awaits.</h3>
+<p>Learn about opportunities, plan your path and take your next step.</p>
+</div>
+<div class="float f1">🌍 Global opportunities</div>
+<div class="float f2">🚀 Explore your future</div>
+</div>
+</div>
+</section>
+
+<section class="quick">
+<div class="wrap quickgrid">
+<div class="quickitem"><b>Global</b><span>Scholarship discovery</span></div>
+<div class="quickitem"><b>STEM</b><span>Subject exploration</span></div>
+<div class="quickitem"><b>Careers</b><span>Career information</span></div>
+<div class="quickitem"><b>Worldwide</b><span>Study destinations</span></div>
+</div>
+</section>
+
+<section class="content" id="scholarships">
+<div class="wrap">
+<div class="sectiontop">
+<div><div class="eyebrow">FUND YOUR EDUCATION</div><h2>Explore <span>Scholarships</span></h2></div>
+<p>Search scholarship programmes, filter by country or study level, and save opportunities you want to research further.</p>
+</div>
+<div class="tabs" id="scholarTabs">
+<button class="tab active" data-kind="all">All programmes</button>
+<button class="tab" data-kind="undergraduate">Undergraduate</button>
+<button class="tab" data-kind="masters">Master's</button>
+<button class="tab" data-kind="phd">PhD</button>
+<button class="tab" data-kind="saved">Saved ★</button>
+</div>
+<div class="filters">
+<input class="field" id="search" placeholder="Search scholarships or countries...">
+<select class="field" id="country"><option value="">All countries</option></select>
+<select class="field" id="level"><option value="">All study levels</option><option>Undergraduate</option><option>Masters</option><option>PhD</option></select>
+<button class="btn" id="reset">Reset</button>
+</div>
+<div class="resultline"><span id="count">Loading programmes...</span><span>Always verify official details.</span></div>
+<div class="cards" id="scholarshipCards"></div>
+<div class="notice"><strong>Important:</strong> Scholarship details, deadlines, benefits and eligibility rules can change. Use the official programme website to confirm current information before applying.</div>
+</div>
+</section>
+
+<section class="content alt" id="stem">
+<div class="wrap">
+<div class="centerhead">
+<div class="eyebrow">EXPLORE WHAT YOU CAN STUDY</div>
+<h2>Discover <span>STEM Fields</span></h2>
+<p>Learn about science, technology, engineering and mathematics fields, what you may study and the careers they can lead to.</p>
+</div>
+<div class="filters" style="grid-template-columns:2fr 1fr">
+<input class="field" id="stemSearch" placeholder="Search STEM subjects or careers...">
+<select class="field" id="stemGroup"><option value="">All STEM groups</option><option>Science</option><option>Technology</option><option>Engineering</option><option>Mathematics</option><option>Health & Life Science</option></select>
+</div>
+<div class="resultline"><span id="stemCount"></span></div>
+<div class="stemgrid" id="stemCards"></div>
+<div class="detailbox" id="stemDetail"></div>
+</div>
+</section>
+
+<section class="content" id="careers">
+<div class="wrap">
+<div class="sectiontop">
+<div><div class="eyebrow">PLAN YOUR PROFESSIONAL FUTURE</div><h2>Explore <span>Careers Worldwide</span></h2></div>
+<p>Discover career options across industries. Search by job title or category to learn what people do, common study routes and useful skills.</p>
+</div>
+<div class="filters" style="grid-template-columns:2fr 1fr">
+<input class="field" id="careerSearch" placeholder="Search careers, skills or subjects...">
+<select class="field" id="careerCategory"><option value="">All career areas</option></select>
+</div>
+<div class="resultline"><span id="careerCount"></span><span>Explore the research links for more information.</span></div>
+<div class="cards" id="careerCards"></div>
+</div>
+<div class="wrap" style="margin-top:45px">
+<div class="centerhead">
+<div class="eyebrow">RESEARCH FURTHER</div>
+<h2>Career Information <span>Resources</span></h2>
+<p>These external resources provide larger career databases and country-specific guidance.</p>
+</div>
+<div class="destgrid" id="careerResources"></div>
+</div>
+</section>
+
+<section class="content alt" id="destinations">
+<div class="wrap">
+<div class="centerhead">
+<div class="eyebrow">THINK BEYOND BORDERS</div>
+<h2>Study <span>Destinations</span></h2>
+<p>Explore official study portals to learn about universities, courses, scholarships and student guidance in different countries.</p>
+</div>
+<div class="destgrid" id="destCards"></div>
+</div>
+</section>
+
+<section class="content">
+<div class="wrap">
+<div class="cta">
+<h2>Your future is full of possibilities.</h2>
+<p>Start with curiosity, research your options and build a plan that fits your goals.</p>
+<a class="btn outline" href="#scholarships">Start exploring →</a>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap foot">
+<div><a class="brand" href="#home"><span class="brand-mark">E</span> EduBridge</a><p>A student-built global education and career explorer.</p></div>
+<small>Information is for research and guidance. Always verify details with official sources.</small>
+</div>
+</footer>
+
+<script>
+
+// ======================================
+// SCHOLARSHIP DATABASE
+// ======================================
+
+const scholarships = [
+
+{
+name:"Global Korea Scholarship (GKS)",
+country:"South Korea",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇰🇷",
+description:"A Korean government scholarship for international students to pursue undergraduate studies in South Korea.",
+benefits:"Tuition, airfare, language training and allowances (subject to programme rules).",
+url:"https://www.studyinkorea.go.kr/"
+},
+
+{
+name:"MEXT Scholarship",
+country:"Japan",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇯🇵",
+description:"Japanese government scholarship for international students studying at Japanese universities.",
+benefits:"Tuition, monthly stipend and travel support according to the scholarship rules.",
+url:"https://www.studyinjapan.go.jp/en/"
+},
+
+{
+name:"Türkiye Scholarships",
+country:"Turkey",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇹🇷",
+description:"A scholarship programme supporting international students studying in Türkiye.",
+benefits:"Tuition, accommodation, stipend, health insurance and flight support according to programme rules.",
+url:"https://www.turkiyeburslari.gov.tr/"
+},
+
+{
+name:"Stipendium Hungaricum",
+country:"Hungary",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇭🇺",
+description:"A Hungarian government scholarship for international students.",
+benefits:"Tuition support, stipend, accommodation contribution and medical insurance.",
+url:"https://stipendiumhungaricum.hu/"
+},
+
+{
+name:"Chinese Government Scholarship",
+country:"China",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇨🇳",
+description:"Scholarships for international students to study at participating Chinese universities.",
+benefits:"May include tuition, accommodation, stipend and medical insurance.",
+url:"https://www.campuschina.org/"
+},
+
+{
+name:"Australia Awards",
+country:"Australia",
+level:"Masters",
+category:"Government Scholarship",
+icon:"🇦🇺",
+description:"Australian government scholarships supporting students from eligible developing countries.",
+benefits:"May include tuition, travel, living allowance and health coverage.",
+url:"https://www.dfat.gov.au/people-to-people/australia-awards"
+},
+
+{
+name:"Chevening Scholarship",
+country:"United Kingdom",
+level:"Masters",
+category:"Government Scholarship",
+icon:"🇬🇧",
+description:"A UK government scholarship for eligible future leaders pursuing a one-year master's degree.",
+benefits:"Tuition, travel, living allowance and other eligible costs.",
+url:"https://www.chevening.org/"
+},
+
+{
+name:"Erasmus Mundus Joint Masters",
+country:"Europe",
+level:"Masters",
+category:"International Scholarship",
+icon:"🇪🇺",
+description:"International joint master's programmes offered by groups of European universities.",
+benefits:"Selected scholarships can cover participation costs, travel and living expenses.",
+url:"https://erasmus-plus.ec.europa.eu/"
+},
+
+{
+name:"DAAD Scholarships",
+country:"Germany",
+level:"Masters",
+category:"Government Scholarship",
+icon:"🇩🇪",
+description:"German academic exchange scholarships for international students and researchers.",
+benefits:"Benefits depend on the specific scholarship programme.",
+url:"https://www.daad.de/en/"
+},
+
+{
+name:"Fulbright Foreign Student Program",
+country:"United States",
+level:"Masters",
+category:"Government Scholarship",
+icon:"🇺🇸",
+description:"A programme supporting international graduate students studying in the United States.",
+benefits:"Funding varies by country and programme.",
+url:"https://foreign.fulbrightonline.org/"
+},
+
+{
+name:"Vanier Canada Graduate Scholarships",
+country:"Canada",
+level:"PhD",
+category:"Government Scholarship",
+icon:"🇨🇦",
+description:"A Canadian doctoral scholarship programme supporting outstanding doctoral researchers.",
+benefits:"Doctoral funding according to programme rules.",
+url:"https://vanier.gc.ca/"
+},
+
+{
+name:"Swiss Government Excellence Scholarships",
+country:"Switzerland",
+level:"PhD",
+category:"Government Scholarship",
+icon:"🇨🇭",
+description:"Scholarships supporting international researchers and postgraduate study in Switzerland.",
+benefits:"Funding depends on the scholarship category.",
+url:"https://www.sbfi.admin.ch/"
+},
+
+{
+name:"New Zealand Scholarships",
+country:"New Zealand",
+level:"Undergraduate",
+category:"Government Scholarship",
+icon:"🇳🇿",
+description:"New Zealand government scholarships for students from eligible countries and regions.",
+benefits:"Benefits and study levels depend on the relevant programme.",
+url:"https://www.nzscholarships.govt.nz/"
+},
+
+{
+name:"Ireland Government Scholarships",
+country:"Ireland",
+level:"Masters",
+category:"Government Scholarship",
+icon:"🇮🇪",
+description:"Government of Ireland international education scholarship opportunities.",
+benefits:"Funding depends on the specific scholarship programme.",
+url:"https://hea.ie/"
+}
+
+];
+
+
+// ======================================
+// STEM FIELD DATABASE
+// ======================================
+
+const stemFields = [
+
+{
+name:"Computer Science",
+group:"Technology",
+icon:"💻",
+description:"Computer Science focuses on computing, algorithms, programming and software systems.",
+subjects:"Programming, algorithms, data structures, operating systems and computer networks.",
+careers:"Software Developer, Computer Scientist, Systems Analyst, Researcher.",
+skills:"Logical thinking, programming, problem-solving and mathematics.",
+url:"https://www.acm.org/"
+},
+
+{
+name:"Software Engineering",
+group:"Technology",
+icon:"🖥️",
+description:"Software Engineering involves designing, developing, testing and maintaining software applications.",
+subjects:"Programming, software design, databases, testing and project management.",
+careers:"Software Engineer, Web Developer, Application Developer.",
+skills:"Python, Java, teamwork, debugging and problem-solving.",
+url:"https://www.computer.org/"
+},
+
+{
+name:"Artificial Intelligence",
+group:"Technology",
+icon:"🤖",
+description:"Artificial Intelligence explores how computers can perform tasks that usually require human intelligence.",
+subjects:"Machine learning, programming, statistics, data science and neural networks.",
+careers:"AI Engineer, Machine Learning Engineer, AI Researcher.",
+skills:"Python, statistics, mathematics and critical thinking.",
+url:"https://www.ibm.com/think/topics/artificial-intelligence"
+},
+
+{
+name:"Data Science",
+group:"Technology",
+icon:"📊",
+description:"Data Science uses statistics, computing and analytical methods to understand data.",
+subjects:"Statistics, programming, data analysis and databases.",
+careers:"Data Scientist, Data Analyst, Business Intelligence Analyst.",
+skills:"Python, SQL, statistics and communication.",
+url:"https://www.datascienceassn.org/"
+},
+
+{
+name:"Cybersecurity",
+group:"Technology",
+icon:"🔐",
+description:"Cybersecurity focuses on protecting computer systems, networks and information.",
+subjects:"Computer networks, security, cryptography and operating systems.",
+careers:"Security Analyst, Security Engineer, Security Consultant.",
+skills:"Networking, programming, analytical thinking and attention to detail.",
+url:"https://www.nist.gov/cybersecurity"
+},
+
+{
+name:"Information Technology",
+group:"Technology",
+icon:"🌐",
+description:"Information Technology involves managing computer systems, networks and digital services.",
+subjects:"Networking, databases, systems administration and programming.",
+careers:"IT Specialist, Network Administrator, IT Support Engineer.",
+skills:"Troubleshooting, networking and communication.",
+url:"https://www.comptia.org/"
+},
+
+{
+name:"Biotechnology",
+group:"Health & Life Science",
+icon:"🧬",
+description:"Biotechnology uses living organisms and biological processes to develop useful products and technologies.",
+subjects:"Biology, genetics, microbiology, chemistry and laboratory techniques.",
+careers:"Biotechnologist, Research Assistant, Laboratory Scientist.",
+skills:"Laboratory work, biology, research and data interpretation.",
+url:"https://www.nature.com/subjects/biotechnology"
+},
+
+{
+name:"Bioinformatics",
+group:"Health & Life Science",
+icon:"🧬",
+description:"Bioinformatics combines biology, computing and statistics to analyse biological information.",
+subjects:"Biology, genetics, programming, statistics and data analysis.",
+careers:"Bioinformatics Analyst, Computational Biologist, Researcher.",
+skills:"Biology, Python, statistics and data management.",
+url:"https://www.iscb.org/"
+},
+
+{
+name:"Medicine",
+group:"Health & Life Science",
+icon:"🩺",
+description:"Medicine focuses on understanding, diagnosing and treating illnesses and supporting human health.",
+subjects:"Biology, chemistry, anatomy, physiology and clinical studies.",
+careers:"Doctor, Medical Researcher and Specialist Physician.",
+skills:"Scientific knowledge, communication, critical thinking and empathy.",
+url:"https://www.who.int/"
+},
+
+{
+name:"Pharmacy",
+group:"Health & Life Science",
+icon:"💊",
+description:"Pharmacy focuses on medicines, their development, safe use and effects on the human body.",
+subjects:"Pharmacology, chemistry, biology and pharmaceutical science.",
+careers:"Pharmacist, Pharmaceutical Researcher and Quality Analyst.",
+skills:"Chemistry, biology, communication and accuracy.",
+url:"https://www.fip.org/"
+},
+
+{
+name:"Microbiology",
+group:"Health & Life Science",
+icon:"🔬",
+description:"Microbiology studies microorganisms such as bacteria, viruses and fungi.",
+subjects:"Microbiology, genetics, immunology and laboratory science.",
+careers:"Microbiologist, Laboratory Scientist and Researcher.",
+skills:"Laboratory techniques, biology and observation.",
+url:"https://asm.org/"
+},
+
+{
+name:"Environmental Science",
+group:"Science",
+icon:"🌱",
+description:"Environmental Science studies the environment and ways to understand and address environmental challenges.",
+subjects:"Ecology, chemistry, biology, geography and environmental studies.",
+careers:"Environmental Scientist, Conservation Officer and Researcher.",
+skills:"Research, observation, data analysis and communication.",
+url:"https://www.unep.org/"
+},
+
+{
+name:"Physics",
+group:"Science",
+icon:"⚛️",
+description:"Physics explores matter, energy, motion and the fundamental laws of nature.",
+subjects:"Mechanics, electricity, optics, thermodynamics and modern physics.",
+careers:"Physicist, Research Scientist and Physics Teacher.",
+skills:"Mathematics, analytical thinking and experimentation.",
+url:"https://www.aps.org/"
+},
+
+{
+name:"Chemistry",
+group:"Science",
+icon:"🧪",
+description:"Chemistry studies substances, their properties, structures and reactions.",
+subjects:"Organic chemistry, inorganic chemistry, physical chemistry and analytical chemistry.",
+careers:"Chemist, Research Scientist and Quality Control Analyst.",
+skills:"Laboratory techniques, calculations and scientific reasoning.",
+url:"https://www.acs.org/"
+},
+
+{
+name:"Mechanical Engineering",
+group:"Engineering",
+icon:"⚙️",
+description:"Mechanical Engineering involves designing and developing machines, mechanical systems and products.",
+subjects:"Mechanics, thermodynamics, materials and machine design.",
+careers:"Mechanical Engineer, Design Engineer and Robotics Engineer.",
+skills:"Mathematics, physics, CAD and problem-solving.",
+url:"https://www.asme.org/"
+},
+
+{
+name:"Electrical Engineering",
+group:"Engineering",
+icon:"⚡",
+description:"Electrical Engineering studies electricity, electronics and electrical systems.",
+subjects:"Circuit theory, electronics, power systems and control systems.",
+careers:"Electrical Engineer, Electronics Engineer and Power Engineer.",
+skills:"Mathematics, physics and technical problem-solving.",
+url:"https://www.ieee.org/"
+},
+
+{
+name:"Civil Engineering",
+group:"Engineering",
+icon:"🏗️",
+description:"Civil Engineering focuses on infrastructure such as buildings, roads, bridges and water systems.",
+subjects:"Structural engineering, construction, surveying and materials.",
+careers:"Civil Engineer, Structural Engineer and Construction Manager.",
+skills:"Mathematics, physics, planning and design.",
+url:"https://www.asce.org/"
+},
+
+{
+name:"Robotics Engineering",
+group:"Engineering",
+icon:"🦾",
+description:"Robotics Engineering combines mechanical, electrical and computer engineering to build robotic systems.",
+subjects:"Programming, electronics, mechanics, control systems and automation.",
+careers:"Robotics Engineer, Automation Engineer and Researcher.",
+skills:"Programming, electronics, mathematics and problem-solving.",
+url:"https://www.ieee.org/"
+},
+
+{
+name:"Mathematics",
+group:"Mathematics",
+icon:"➗",
+description:"Mathematics studies numbers, structures, patterns and logical relationships.",
+subjects:"Algebra, calculus, geometry, statistics and mathematical modelling.",
+careers:"Mathematician, Statistician, Data Analyst and Researcher.",
+skills:"Logical reasoning, problem-solving and analytical thinking.",
+url:"https://www.ams.org/"
+},
+
+{
+name:"Statistics",
+group:"Mathematics",
+icon:"📈",
+description:"Statistics involves collecting, analysing and interpreting data to understand patterns and support decisions.",
+subjects:"Probability, statistical methods, data analysis and research methods.",
+careers:"Statistician, Data Analyst and Research Scientist.",
+skills:"Statistics, mathematics, programming and communication.",
+url:"https://www.amstat.org/"
+}
+
+];
+
+
+// ======================================
+// STUDY DESTINATIONS
+// ======================================
+
+const destinations = [
+
+{
+country:"South Korea",
+icon:"🇰🇷",
+description:"Explore Korean universities, scholarships and international student information.",
+url:"https://www.studyinkorea.go.kr/"
+},
+
+{
+country:"Japan",
+icon:"🇯🇵",
+description:"Find Japanese universities, study programmes and government scholarship information.",
+url:"https://www.studyinjapan.go.jp/en/"
+},
+
+{
+country:"Germany",
+icon:"🇩🇪",
+description:"Explore German universities, courses and international student guidance.",
+url:"https://www.study-in-germany.de/en/"
+},
+
+{
+country:"United States",
+icon:"🇺🇸",
+description:"Research universities, courses and financial aid opportunities in the USA.",
+url:"https://educationusa.state.gov/"
+},
+
+{
+country:"United Kingdom",
+icon:"🇬🇧",
+description:"Explore higher education and international study opportunities in the UK.",
+url:"https://www.study-uk.britishcouncil.org/"
+},
+
+{
+country:"Canada",
+icon:"🇨🇦",
+description:"Learn about Canadian universities and study permit information.",
+url:"https://www.educanada.ca/"
+},
+
+{
+country:"Australia",
+icon:"🇦🇺",
+description:"Explore Australian universities, courses and student information.",
+url:"https://www.studyaustralia.gov.au/"
+},
+
+{
+country:"France",
+icon:"🇫🇷",
+description:"Discover French higher education and international student resources.",
+url:"https://www.campusfrance.org/en"
+},
+
+{
+country:"Italy",
+icon:"🇮🇹",
+description:"Research Italian universities and international study options.",
+url:"https://studyinitaly.esteri.it/"
+},
+
+{
+country:"Hungary",
+icon:"🇭🇺",
+description:"Find Hungarian higher education and scholarship opportunities.",
+url:"https://studyinhungary.hu/"
+},
+
+{
+country:"China",
+icon:"🇨🇳",
+description:"Explore Chinese universities and international student programmes.",
+url:"https://www.campuschina.org/"
+},
+
+{
+country:"New Zealand",
+icon:"🇳🇿",
+description:"Discover New Zealand universities and international education information.",
+url:"https://www.studywithnewzealand.govt.nz/"
+}
+
+];
+
+
+// ======================================
+// NAVIGATION
+// ======================================
+
+const menu = document.getElementById("menu");
+const navlinks = document.getElementById("navlinks");
+
+menu.addEventListener("click", () => {
+    navlinks.classList.toggle("open");
+});
+
+document.querySelectorAll(".navlinks a").forEach(link => {
+    link.addEventListener("click", () => {
+        navlinks.classList.remove("open");
+    });
+});
+
+
+// ======================================
+// DARK MODE
+// ======================================
+
+const themeButton = document.getElementById("theme");
+
+themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("darkmode");
+
+    themeButton.textContent =
+        document.body.classList.contains("darkmode")
+        ? "☀️"
+        : "🌙";
+});
+
+
+// ======================================
+// SCHOLARSHIP EXPLORER
+// ======================================
+
+let savedScholarships =
+    JSON.parse(localStorage.getItem("savedScholarships")) || [];
+
+let scholarshipKind = "all";
+
+const scholarshipCards =
+    document.getElementById("scholarshipCards");
+
+const searchInput =
+    document.getElementById("search");
+
+const countryFilter =
+    document.getElementById("country");
+
+const levelFilter =
+    document.getElementById("level");
+
+const count =
+    document.getElementById("count");
+
+
+// Add countries to dropdown
+
+const countries = [...new Set(
+    scholarships.map(item => item.country)
+)].sort();
+
+countries.forEach(country => {
+    const option = document.createElement("option");
+    option.value = country;
+    option.textContent = country;
+    countryFilter.appendChild(option);
+});
+
+
+// Display scholarships
+
+function renderScholarships() {
+
+    const query = searchInput.value.toLowerCase();
+
+    const country = countryFilter.value;
+
+    const level = levelFilter.value;
+
+    let filtered = scholarships.filter(item => {
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.country.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query);
+
+        const matchesCountry =
+            !country || item.country === country;
+
+        const matchesLevel =
+            !level || item.level === level;
+
+        const matchesKind =
+            scholarshipKind === "all" ||
+            item.level.toLowerCase() === scholarshipKind.toLowerCase();
+
+        const matchesSaved =
+            scholarshipKind !== "saved" ||
+            savedScholarships.includes(item.name);
+
+        return matchesSearch &&
+               matchesCountry &&
+               matchesLevel &&
+               matchesKind &&
+               matchesSaved;
+
+    });
+
+    count.textContent =
+        filtered.length + " scholarship programmes found";
+
+    scholarshipCards.innerHTML = "";
+
+    if (filtered.length === 0) {
+
+        scholarshipCards.innerHTML =
+            `<div class="empty">
+                No scholarships found.
+                Try another search or filter.
+            </div>`;
+
+        return;
+    }
+
+    filtered.forEach(item => {
+
+        const isSaved =
+            savedScholarships.includes(item.name);
+
+        const card = document.createElement("article");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <div class="cardhead">
+
+                <div class="flagicon">
+                    ${item.icon}
+                </div>
+
+                <button
+                    class="save ${isSaved ? "saved" : ""}"
+                    aria-label="Save scholarship"
+                    onclick="toggleSave('${item.name}')">
+
+                    ${isSaved ? "★" : "☆"}
+
+                </button>
+
+            </div>
+
+            <span class="badge">
+                ${item.category}
+            </span>
+
+            <h3>${item.name}</h3>
+
+            <p>${item.description}</p>
+
+            <div class="meta">
+
+                <span class="pill">
+                    📍 ${item.country}
+                </span>
+
+                <span class="pill">
+                    🎓 ${item.level}
+                </span>
+
+            </div>
+
+            <p><strong>Benefits:</strong> ${item.benefits}</p>
+
+            <div class="cardfoot">
+
+                <small>Check eligibility and deadlines</small>
+
+                <a href="${item.url}"
+                   target="_blank"
+                   rel="noopener noreferrer">
+
+                   Official website ↗
+
+                </a>
+
+            </div>
+
+        `;
+
+        scholarshipCards.appendChild(card);
+
+    });
+
+}
+
+
+// Save and remove scholarships
+
+function toggleSave(name) {
+
+    if (savedScholarships.includes(name)) {
+
+        savedScholarships =
+            savedScholarships.filter(item => item !== name);
+
+    } else {
+
+        savedScholarships.push(name);
+
+    }
+
+    localStorage.setItem(
+        "savedScholarships",
+        JSON.stringify(savedScholarships)
+    );
+
+    renderScholarships();
+
+}
+
+
+// Scholarship tabs
+
+document.querySelectorAll("#scholarTabs .tab")
+.forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.querySelectorAll("#scholarTabs .tab")
+        .forEach(tab => tab.classList.remove("active"));
+
+        button.classList.add("active");
+
+        scholarshipKind = button.dataset.kind;
+
+        renderScholarships();
+
+    });
+
+});
+
+
+// Scholarship filters
+
+searchInput.addEventListener("input", renderScholarships);
+
+countryFilter.addEventListener("change", renderScholarships);
+
+levelFilter.addEventListener("change", renderScholarships);
+
+
+// Reset filters
+
+document.getElementById("reset")
+.addEventListener("click", () => {
+
+    searchInput.value = "";
+
+    countryFilter.value = "";
+
+    levelFilter.value = "";
+
+    scholarshipKind = "all";
+
+    document.querySelectorAll("#scholarTabs .tab")
+    .forEach(tab => tab.classList.remove("active"));
+
+    document.querySelector(
+        '#scholarTabs [data-kind="all"]'
+    ).classList.add("active");
+
+    renderScholarships();
+
+});
+
+
+// ======================================
+// STEM EXPLORER
+// ======================================
+
+const stemCards =
+    document.getElementById("stemCards");
+
+const stemSearch =
+    document.getElementById("stemSearch");
+
+const stemGroup =
+    document.getElementById("stemGroup");
+
+const stemCount =
+    document.getElementById("stemCount");
+
+const stemDetail =
+    document.getElementById("stemDetail");
+
+
+// Display STEM fields
+
+function renderStem() {
+
+    const query = stemSearch.value.toLowerCase();
+
+    const group = stemGroup.value;
+
+    const filtered = stemFields.filter(item => {
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.careers.toLowerCase().includes(query);
+
+        const matchesGroup =
+            !group || item.group === group;
+
+        return matchesSearch && matchesGroup;
+
+    });
+
+    stemCards.innerHTML = "";
+
+    stemCount.textContent =
+        filtered.length + " STEM fields available";
+
+    if (filtered.length === 0) {
+
+        stemCards.innerHTML =
+            `<div class="empty">No STEM fields found.</div>`;
+
+        return;
+
+    }
+
+    filtered.forEach((item, index) => {
+
+        const card = document.createElement("div");
+
+        card.className = "stemcard";
+
+        card.innerHTML = `
+
+            <div class="stememoji">
+                ${item.icon}
+            </div>
+
+            <h3>${item.name}</h3>
+
+            <p>${item.description}</p>
+
+            <button onclick="showStemDetail('${item.name}')">
+                Explore field →
+            </button>
+
+        `;
+
+        stemCards.appendChild(card);
+
+    });
+
+}
+
+
+// Show STEM information
+
+function showStemDetail(name) {
+
+    const item = stemFields.find(
+        field => field.name === name
+    );
+
+    if (!item) return;
+
+    stemDetail.innerHTML = `
+
+        <h3>${item.icon} ${item.name}</h3>
+
+        <p>${item.description}</p>
+
+        <br>
+
+        <p><strong>Group:</strong> ${item.group}</p>
+
+        <br>
+
+        <p><strong>Subjects you may study:</strong></p>
+
+        <p>${item.subjects}</p>
+
+        <br>
+
+        <p><strong>Possible careers:</strong></p>
+
+        <p>${item.careers}</p>
+
+        <br>
+
+        <p><strong>Useful skills:</strong></p>
+
+        <p>${item.skills}</p>
+
+        <br>
+
+        <a class="btn"
+           href="${item.url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+           Learn more ↗
+
+        </a>
+
+    `;
+
+    stemDetail.classList.add("show");
+
+    stemDetail.scrollIntoView({
+        behavior: "smooth",
+        block: "nearest"
+    });
+
+}
+
+
+// STEM filters
+
+stemSearch.addEventListener("input", renderStem);
+
+stemGroup.addEventListener("change", renderStem);
+
+
+// ======================================
+// CAREER EXPLORER
+// ======================================
+
+const careers = [
+
+{
+name:"Software Developer",
+category:"Technology",
+icon:"💻",
+description:"Creates, tests and maintains computer software and applications.",
+study:"Computer Science, Software Engineering or related degrees.",
+skills:"Programming, logical thinking, debugging and teamwork.",
+url:"https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm"
+},
+
+{
+name:"Web Developer",
+category:"Technology",
+icon:"🌐",
+description:"Builds and maintains websites and web applications.",
+study:"Computer Science, Web Development or related training.",
+skills:"HTML, CSS, JavaScript, accessibility and responsive design.",
+url:"https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm"
+},
+
+{
+name:"AI Engineer",
+category:"Technology",
+icon:"🤖",
+description:"Develops software systems that use artificial intelligence.",
+study:"Computer Science, AI, Data Science or related fields.",
+skills:"Python, machine learning, mathematics and problem-solving.",
+url:"https://www.ibm.com/think/topics/ai-engineer"
+},
+
+{
+name:"Data Scientist",
+category:"Technology",
+icon:"📊",
+description:"Analyses data to discover patterns and support decisions.",
+study:"Data Science, Statistics, Mathematics or Computer Science.",
+skills:"Statistics, Python, data visualisation and communication.",
+url:"https://www.bls.gov/ooh/math/data-scientists.htm"
+},
+
+{
+name:"Cybersecurity Analyst",
+category:"Technology",
+icon:"🔐",
+description:"Helps protect computer systems, networks and information.",
+study:"Cybersecurity, Computer Science or Information Technology.",
+skills:"Networking, security awareness and analytical thinking.",
+url:"https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm"
+},
+
+{
+name:"Game Developer",
+category:"Technology",
+icon:"🎮",
+description:"Creates the software behind video games and interactive experiences.",
+study:"Computer Science, Game Development or Software Engineering.",
+skills:"Programming, creativity, mathematics and teamwork.",
+url:"https://www.bls.gov/ooh/"
+},
+
+{
+name:"IT Support Specialist",
+category:"Technology",
+icon:"🖥️",
+description:"Helps people and organisations solve computer and technology problems.",
+study:"Information Technology, Computer Science or related training.",
+skills:"Troubleshooting, communication and computer knowledge.",
+url:"https://www.bls.gov/ooh/computer-and-information-technology/"
+},
+
+{
+name:"Network Engineer",
+category:"Technology",
+icon:"📡",
+description:"Designs and maintains computer communication networks.",
+study:"Computer Networking, IT or Computer Engineering.",
+skills:"Networking, system administration and troubleshooting.",
+url:"https://www.comptia.org/"
+},
+
+{
+name:"Biotechnologist",
+category:"Science & Research",
+icon:"🧬",
+description:"Uses biological processes and organisms in research and technology.",
+study:"Biotechnology, Biology, Biochemistry or related subjects.",
+skills:"Laboratory techniques, biology and research.",
+url:"https://www.nature.com/subjects/biotechnology"
+},
+
+{
+name:"Microbiologist",
+category:"Science & Research",
+icon:"🔬",
+description:"Studies microorganisms and their effects on people and the environment.",
+study:"Microbiology, Biotechnology or Biological Science.",
+skills:"Laboratory work, observation and scientific research.",
+url:"https://www.bls.gov/ooh/life-physical-and-social-science/microbiologists.htm"
+},
+
+{
+name:"Research Scientist",
+category:"Science & Research",
+icon:"🧪",
+description:"Conducts scientific investigations and develops new knowledge.",
+study:"A relevant science degree; advanced study may be required.",
+skills:"Research, experimentation, data analysis and writing.",
+url:"https://www.bls.gov/ooh/life-physical-and-social-science/"
+},
+
+{
+name:"Environmental Scientist",
+category:"Science & Research",
+icon:"🌱",
+description:"Studies environmental problems and helps develop solutions.",
+study:"Environmental Science, Biology, Chemistry or related subjects.",
+skills:"Research, fieldwork and analytical thinking.",
+url:"https://www.bls.gov/ooh/life-physical-and-social-science/environmental-scientists-and-specialists.htm"
+},
+
+{
+name:"Doctor",
+category:"Healthcare",
+icon:"🩺",
+description:"Diagnoses illnesses, treats patients and supports their health.",
+study:"Medical degree and the required professional training and licensing.",
+skills:"Medical knowledge, communication and decision-making.",
+url:"https://www.who.int/"
+},
+
+{
+name:"Pharmacist",
+category:"Healthcare",
+icon:"💊",
+description:"Supports the safe and effective use of medicines.",
+study:"Pharmacy degree and required professional registration.",
+skills:"Pharmacology, accuracy and communication.",
+url:"https://www.fip.org/"
+},
+
+{
+name:"Nurse",
+category:"Healthcare",
+icon:"🩹",
+description:"Provides patient care and works with healthcare teams.",
+study:"Recognised nursing qualification and professional registration.",
+skills:"Patient care, communication and clinical knowledge.",
+url:"https://www.who.int/health-topics/nursing"
+},
+
+{
+name:"Medical Laboratory Scientist",
+category:"Healthcare",
+icon:"🧫",
+description:"Performs laboratory tests that help healthcare professionals understand health conditions.",
+study:"Medical Laboratory Science or a related qualification.",
+skills:"Laboratory methods, accuracy and biology.",
+url:"https://www.ascp.org/"
+},
+
+{
+name:"Civil Engineer",
+category:"Engineering",
+icon:"🏗️",
+description:"Plans and helps build infrastructure such as bridges, roads and buildings.",
+study:"Civil Engineering degree.",
+skills:"Mathematics, design and project planning.",
+url:"https://www.bls.gov/ooh/architecture-and-engineering/civil-engineers.htm"
+},
+
+{
+name:"Mechanical Engineer",
+category:"Engineering",
+icon:"⚙️",
+description:"Designs and develops machines, devices and mechanical systems.",
+study:"Mechanical Engineering degree.",
+skills:"Physics, mathematics and engineering design.",
+url:"https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm"
+},
+
+{
+name:"Electrical Engineer",
+category:"Engineering",
+icon:"⚡",
+description:"Works with electrical equipment, circuits and power systems.",
+study:"Electrical or Electronics Engineering degree.",
+skills:"Electronics, mathematics and problem-solving.",
+url:"https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm"
+},
+
+{
+name:"Robotics Engineer",
+category:"Engineering",
+icon:"🦾",
+description:"Helps design and develop robotic machines and automated systems.",
+study:"Robotics, Mechanical, Electrical or Computer Engineering.",
+skills:"Programming, electronics and mechanical design.",
+url:"https://www.ieee.org/"
+},
+
+{
+name:"Architect",
+category:"Design & Creative",
+icon:"🏛️",
+description:"Plans and designs buildings and other built environments.",
+study:"Architecture degree and required professional qualifications.",
+skills:"Design, creativity, technical drawing and communication.",
+url:"https://www.bls.gov/ooh/architecture-and-engineering/architects.htm"
+},
+
+{
+name:"Graphic Designer",
+category:"Design & Creative",
+icon:"🎨",
+description:"Creates visual communication for brands, publications and digital media.",
+study:"Graphic Design, Visual Communication or related courses.",
+skills:"Visual design, typography and design software.",
+url:"https://www.aiga.org/"
+},
+
+{
+name:"Animator",
+category:"Design & Creative",
+icon:"🎬",
+description:"Creates moving images for films, games and digital media.",
+study:"Animation, Film, Digital Arts or related programmes.",
+skills:"Storytelling, drawing and animation software.",
+url:"https://www.bls.gov/ooh/arts-and-design/"
+},
+
+{
+name:"Teacher",
+category:"Education",
+icon:"📚",
+description:"Helps students learn knowledge, skills and subjects.",
+study:"Relevant subject degree and teaching qualification.",
+skills:"Communication, patience and lesson planning.",
+url:"https://www.bls.gov/ooh/education-training-and-library/"
+},
+
+{
+name:"University Lecturer",
+category:"Education",
+icon:"🎓",
+description:"Teaches university students and may conduct academic research.",
+study:"Relevant postgraduate qualifications; requirements vary.",
+skills:"Subject expertise, research and communication.",
+url:"https://www.bls.gov/ooh/education-training-and-library/postsecondary-teachers.htm"
+},
+
+{
+name:"Lawyer",
+category:"Law & Public Service",
+icon:"⚖️",
+description:"Provides legal advice and represents clients within the legal system.",
+study:"Recognised law degree and local licensing requirements.",
+skills:"Research, writing, communication and reasoning.",
+url:"https://www.bls.gov/ooh/legal/lawyers.htm"
+},
+
+{
+name:"Diplomat",
+category:"Law & Public Service",
+icon:"🌍",
+description:"Represents a country and supports international relations.",
+study:"International Relations, Political Science, Law or related fields.",
+skills:"Communication, diplomacy and cultural awareness.",
+url:"https://careers.state.gov/"
+},
+
+{
+name:"Accountant",
+category:"Business & Finance",
+icon:"🧾",
+description:"Prepares and examines financial records and reports.",
+study:"Accounting, Finance or related degrees.",
+skills:"Numeracy, accuracy and financial analysis.",
+url:"https://www.bls.gov/ooh/business-and-financial/accountants-and-auditors.htm"
+},
+
+{
+name:"Financial Analyst",
+category:"Business & Finance",
+icon:"📈",
+description:"Studies financial information to help organisations make decisions.",
+study:"Finance, Economics, Accounting or related degrees.",
+skills:"Analysis, mathematics and communication.",
+url:"https://www.bls.gov/ooh/business-and-financial/financial-analysts.htm"
+},
+
+{
+name:"Marketing Manager",
+category:"Business & Finance",
+icon:"📣",
+description:"Plans marketing activities to communicate products and services.",
+study:"Marketing, Business or Communications.",
+skills:"Creativity, research and communication.",
+url:"https://www.bls.gov/ooh/management/advertising-promotions-and-marketing-managers.htm"
+},
+
+{
+name:"Journalist",
+category:"Media & Communication",
+icon:"📰",
+description:"Researches and reports news and other information.",
+study:"Journalism, Media Studies or Communications.",
+skills:"Writing, research and interviewing.",
+url:"https://www.bls.gov/ooh/media-and-communication/"
+},
+
+{
+name:"Photographer",
+category:"Media & Communication",
+icon:"📷",
+description:"Creates photographs for media, events, organisations and clients.",
+study:"Photography, Visual Arts or practical training.",
+skills:"Visual storytelling, editing and creativity.",
+url:"https://www.bls.gov/ooh/media-and-communication/photographers.htm"
+},
+
+{
+name:"Pilot",
+category:"Transport & Aviation",
+icon:"✈️",
+description:"Operates aircraft and follows aviation safety procedures.",
+study:"Approved flight training and the required pilot licences.",
+skills:"Technical knowledge, decision-making and communication.",
+url:"https://www.faa.gov/pilots"
+},
+
+{
+name:"Logistics Manager",
+category:"Transport & Aviation",
+icon:"🚚",
+description:"Coordinates the movement, storage and distribution of goods.",
+study:"Logistics, Supply Chain Management or Business.",
+skills:"Organisation, planning and problem-solving.",
+url:"https://www.bls.gov/ooh/business-and-financial/logisticians.htm"
+},
+
+{
+name:"Agricultural Scientist",
+category:"Agriculture",
+icon:"🌾",
+description:"Studies crops, soil, animals and agricultural production.",
+study:"Agriculture, Agronomy or related sciences.",
+skills:"Research, biology and environmental knowledge.",
+url:"https://www.fao.org/"
+},
+
+{
+name:"Veterinarian",
+category:"Agriculture",
+icon:"🐾",
+description:"Provides medical care and treatment to animals.",
+study:"Veterinary Medicine degree and professional licensing.",
+skills:"Animal health, biology and communication.",
+url:"https://www.avma.org/"
+},
+
+{
+name:"Psychologist",
+category:"Social Science",
+icon:"🧠",
+description:"Studies behaviour and mental processes and may provide psychological services.",
+study:"Psychology degree and additional qualifications for professional practice.",
+skills:"Research, communication and analytical thinking.",
+url:"https://www.apa.org/"
+},
+
+{
+name:"Economist",
+category:"Social Science",
+icon:"💹",
+description:"Studies how people, organisations and governments use resources.",
+study:"Economics, Mathematics or related degrees.",
+skills:"Statistics, research and analytical thinking.",
+url:"https://www.bls.gov/ooh/life-physical-and-social-science/economists.htm"
+},
+
+{
+name:"Urban Planner",
+category:"Social Science",
+icon:"🏙️",
+description:"Helps plan communities, land use and urban development.",
+study:"Urban Planning, Geography or related fields.",
+skills:"Research, design and communication.",
+url:"https://www.planning.org/"
+}
+
+];
+
+
+// ======================================
+// CAREER RESOURCES
+// ======================================
+
+const careerResources = [
+
+{
+name:"O*NET OnLine",
+icon:"🇺🇸",
+description:"Explore occupation profiles, skills, tasks and career information.",
+url:"https://www.onetonline.org/"
+},
+
+{
+name:"Occupational Outlook Handbook",
+icon:"📘",
+description:"Explore job duties, education, salary and employment outlook information for the US.",
+url:"https://www.bls.gov/ooh/"
+},
+
+{
+name:"My Next Move",
+icon:"🧭",
+description:"Explore careers based on your interests and skills.",
+url:"https://www.mynextmove.org/"
+},
+
+{
+name:"ESCO",
+icon:"🇪🇺",
+description:"Explore European occupation and skills classifications.",
+url:"https://esco.ec.europa.eu/"
+},
+
+{
+name:"National Career Service India",
+icon:"🇮🇳",
+description:"Explore Indian career information, employment services and guidance.",
+url:"https://www.ncs.gov.in/"
+},
+
+{
+name:"National Careers Service UK",
+icon:"🇬🇧",
+description:"Explore job profiles, skills and career guidance in the UK.",
+url:"https://nationalcareers.service.gov.uk/"
+},
+
+{
+name:"International Labour Organization",
+icon:"🌍",
+description:"Research global employment, skills and labour market information.",
+url:"https://www.ilo.org/"
+},
+
+{
+name:"World Economic Forum",
+icon:"🌐",
+description:"Explore research on future jobs, skills and changes in the global workforce.",
+url:"https://www.weforum.org/"
+}
+
+];
+
+
+// ======================================
+// CAREER CATEGORY FILTER
+// ======================================
+
+const careerCategory =
+document.getElementById("careerCategory");
+
+const careerCategories = [...new Set(
+    careers.map(item => item.category)
+)].sort();
+
+careerCategories.forEach(category => {
+
+    const option = document.createElement("option");
+
+    option.value = category;
+
+    option.textContent = category;
+
+    careerCategory.appendChild(option);
+
+});
+
+
+// ======================================
+// DISPLAY CAREERS
+// ======================================
+
+const careerCards =
+document.getElementById("careerCards");
+
+const careerSearch =
+document.getElementById("careerSearch");
+
+const careerCount =
+document.getElementById("careerCount");
+
+
+function renderCareers() {
+
+    const query = careerSearch.value.toLowerCase();
+
+    const category = careerCategory.value;
+
+    const filtered = careers.filter(item => {
+
+        const matchesSearch =
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.study.toLowerCase().includes(query) ||
+            item.skills.toLowerCase().includes(query);
+
+        const matchesCategory =
+            !category || item.category === category;
+
+        return matchesSearch && matchesCategory;
+
+    });
+
+    careerCards.innerHTML = "";
+
+    careerCount.textContent =
+        filtered.length + " career options found";
+
+    if (filtered.length === 0) {
+
+        careerCards.innerHTML =
+            `<div class="empty">
+                No careers found. Try another search.
+            </div>`;
+
+        return;
+
+    }
+
+    filtered.forEach((item, index) => {
+
+        const card = document.createElement("article");
+
+        card.className = "card";
+
+        card.innerHTML = `
+
+            <div class="cardhead">
+
+                <div class="flagicon">
+                    ${item.icon}
+                </div>
+
+                <span class="badge">
+                    ${item.category}
+                </span>
+
+            </div>
+
+            <h3>${item.name}</h3>
+
+            <p>${item.description}</p>
+
+            <div class="cardfoot">
+
+                <small>Career information</small>
+
+                <button class="btn outline"
+                    onclick="toggleCareerDetail(${careers.indexOf(item)})">
+
+                    Learn more
+
+                </button>
+
+            </div>
+
+            <div class="career-detail" id="career-detail-${careers.indexOf(item)}">
+
+                <p><strong>Study pathway:</strong></p>
+
+                <p>${item.study}</p>
+
+                <br>
+
+                <p><strong>Useful skills:</strong></p>
+
+                <p>${item.skills}</p>
+
+                <br>
+
+                <a href="${item.url}"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   style="color:var(--purple);font-size:11px;font-weight:800">
+
+                   Explore career information ↗
+
+                </a>
+
+            </div>
+
+        `;
+
+        careerCards.appendChild(card);
+
+    });
+
+}
+
+
+// Expand career information
+
+function toggleCareerDetail(index) {
+
+    const detail = document.getElementById(
+        "career-detail-" + index
+    );
+
+    if (detail) {
+
+        detail.classList.toggle("show");
+
+    }
+
+}
+
+
+// Career filters
+
+careerSearch.addEventListener("input", renderCareers);
+
+careerCategory.addEventListener("change", renderCareers);
+
+
+// ======================================
+// CAREER RESOURCE CARDS
+// ======================================
+
+const careerResourcesContainer =
+document.getElementById("careerResources");
+
+
+careerResources.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "dest";
+
+    card.innerHTML = `
+
+        <div style="font-size:25px">
+            ${item.icon}
+        </div>
+
+        <b>${item.name}</b>
+
+        <p>${item.description}</p>
+
+        <a href="${item.url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+           Visit resource ↗
+
+        </a>
+
+    `;
+
+    careerResourcesContainer.appendChild(card);
+
+});
+
+
+// ======================================
+// STUDY DESTINATION CARDS
+// ======================================
+
+const destCards =
+document.getElementById("destCards");
+
+
+destinations.forEach(item => {
+
+    const card = document.createElement("div");
+
+    card.className = "dest";
+
+    card.innerHTML = `
+
+        <div style="font-size:30px">
+            ${item.icon}
+        </div>
+
+        <b>${item.country}</b>
+
+        <p>${item.description}</p>
+
+        <a href="${item.url}"
+           target="_blank"
+           rel="noopener noreferrer">
+
+           Explore study portal ↗
+
+        </a>
+
+    `;
+
+    destCards.appendChild(card);
+
+});
+
+
+// ======================================
+// INITIALISE WEBSITE
+// ======================================
+
+renderScholarships();
+
+renderStem();
+
+renderCareers();
+
+
+// ======================================
+// END OF EDUBRIDGE
+// ======================================
+
+</script>
+
+</body>
+</html>
