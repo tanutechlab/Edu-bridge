@@ -1,4 +1,5 @@
 ✨ Features
+
 🎓 1. Global Scholarship Explorer
 Explore international scholarship programmes.
 
